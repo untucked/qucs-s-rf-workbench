@@ -49,3 +49,7 @@ To fit a measured or EM-simulated antenna, substitute a measured S1P for the inc
 - Close Qucs-S. After backing up projects, models and results, remove the workspace, or remove only `software` and `.venv` to retain engineering files. Qucs-S also saves user settings under `HKCU\Software\qucs\qucs_s` and may create `~/QucsWorkspace`. These locations can be shared with another Qucs-S installation.
 
 Git includes the engineering sources, native reference schematics, and synthetic S1P files. Local projects, binaries, logs, generated datasets, and vendor models are ignored by default.
+
+## License
+
+The original workbench files are available under the [MIT License](LICENSE). Third-party software, libraries, and upstream examples retain their respective licenses.
