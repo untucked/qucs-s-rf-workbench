@@ -11,6 +11,8 @@ This Windows workspace combines the Qucs-S editor with QucsatorRF, ngspice, Xyce
 
 See the [installation report](INSTALLATION_REPORT.md), [benchmark results](BENCHMARK_REPORT.md), [automation API](AUTOMATION_API.md), [MCP setup](MCP_SETUP.md), [component library](COMPONENT_LIBRARY.md), and [example prompts](documentation/EXAMPLE_CODEX_PROMPTS.md).
 
+The [Windows tests workflow](.github/workflows/windows-tests.yml) runs pytest on pushes and pull requests targeting `main`. It installs the checksum-verified Qucs-S portable release with QucsatorRF and ngspice. Xyce is optional for the local harmonic-balance benchmarks.
+
 ## Command-line workflow
 
 From RF-Engineering in PowerShell:

@@ -1,0 +1,64 @@
+name: Windows tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    name: pytest on Windows
+    runs-on: windows-2025
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          architecture: x64
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install Qucs-S, QucsatorRF, and ngspice
+        env:
+          QUCS_VERSION: "26.2.0"
+          QUCS_SHA256: f86044be4a99b0f3d216cd6df91fdb4943ce3adcc67127275cda60cffaa16479
+        run: |
+          $asset = "Qucs-S-$env:QUCS_VERSION-win64.zip"
+          $archive = Join-Path $env:RUNNER_TEMP $asset
+          $url = "https://github.com/ra3xdh/qucs_s/releases/download/$env:QUCS_VERSION/$asset"
+          curl.exe --fail --location --retry 3 --max-time 180 --silent --show-error --output $archive $url
+          if ($LASTEXITCODE -ne 0) {
+            throw "Could not download $asset"
+          }
+          if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $env:QUCS_SHA256) {
+            throw "SHA-256 mismatch for $asset"
+          }
+          tar.exe -xf $archive -C software
+          if ($LASTEXITCODE -ne 0) {
+            throw "Could not extract $asset into software/"
+          }
+
+      - name: Install locked Python dependencies
+        run: |
+          python -m pip install --requirement requirements.txt
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+          python -m pip check
+
+      - name: Run test suite
+        run: python -m pytest -q --tb=short
