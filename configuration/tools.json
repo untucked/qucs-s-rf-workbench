@@ -1,0 +1,7 @@
+{
+  "qucs_s": "software/bin/qucs-s.exe",
+  "qucsator_rf": "software/bin/qucsator_rf.exe",
+  "ngspice": "software/bin/ngspice_con.exe",
+  "max_timeout_seconds": 120,
+  "max_dataset_bytes": 16000000
+}
