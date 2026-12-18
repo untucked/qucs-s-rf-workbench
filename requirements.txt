@@ -43,7 +43,7 @@ rpds-py==2026.9.1
 schemdraw==0.23
 scikit-rf==2.3.0
 scipy==1.18.1
-sse-starlette==3.7.1
+sse-starlette==4.0.1
 starlette==1.10.0
 sympy==1.14.0
 truststore==0.10.5
